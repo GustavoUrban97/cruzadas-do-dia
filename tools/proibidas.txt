@@ -111,3 +111,4 @@ ANIA PALO AINO MILI DICO PRUM FAX
 CENTO  # numeral
 URU  # saiu em quatro dias seguidos (01–04/12)
 ARA  # saiu em quase todo dia de 01–07/12
+CAS ATER  # saíram dias seguidos (03–08/12)
