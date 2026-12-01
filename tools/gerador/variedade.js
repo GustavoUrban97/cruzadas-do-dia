@@ -119,7 +119,9 @@ function evitarPara(arquivo, data) {
   const duro = new Set(), mole = new Set();
   const variar = (w, alvo) => { alvo.add(w); alvo.add(w + 'S'); if (w.endsWith('S')) alvo.add(w.slice(0, -1)); };
   for (const [w, ultima] of publicadas.longas) {
-    if (w.length >= MIN_LONGA) formas(w).forEach(f => duro.add(f)); // COREANO ontem → nem COREANA hoje
+    // COREANO ontem → nem COREANA hoje. Na fácil, as de 22–30 dias só vão para o fim da fila:
+    // o vocabulário comum se esgota em um mês de cruzadas (lote de dezembro)
+    if (w.length >= MIN_LONGA) formas(w).forEach(f => (arquivo.endsWith("facil") && distancia(ultima, data) > 21 ? mole : duro).add(f));
     else variar(w, distancia(ultima, data) <= RECENTE ? duro : mole);
   }
   for (const [w, n] of publicadas.usos) if (w.length >= 3 && w.length <= 4 && n >= GASTA) duro.add(w);
