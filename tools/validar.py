@@ -28,6 +28,9 @@ MAX_LACUNAS = 4  # dicas de completar ("___" ou "(?)") por puzzle; acima disso s
 NIVEIS = ("facil", "media", "dificil")  # mesma ordem de js/niveis.js
 NOME_ARQUIVO = re.compile(r"^\d{4}-\d{2}-\d{2}-(facil|media|dificil)\.json$")
 LINHA_VALIDA = re.compile(r"^[A-Z#]+$")
+COR = re.compile(r"^#[0-9a-fA-F]{6}$")
+FONTE = re.compile(r"^[A-Za-z0-9 ]{2,40}$")  # família do Google Fonts (js/app.js, aplicarTema)
+ENFEITES = ("raio", "estrela")  # mesmos de js/app.js
 
 # direcao -> (deslocamento até a 1ª letra, sentido da palavra)
 DIRECOES = {
@@ -170,6 +173,20 @@ def validar_puzzle(caminho):
         if len(banco) > 6:
             avisos.append(f"banco com {len(banco)} palavras pode não caber embaixo da grade")
 
+    # tema (opcional): {"nome", "cor", "destaque", "borda", "fonte", "enfeite"}; só o nome é obrigatório
+    tema = puzzle.get("tema")
+    if tema is not None:
+        if not isinstance(tema, dict) or not isinstance(tema.get("nome"), str) or not tema["nome"].strip():
+            erros.append('tema deve ser {"nome": "...", ...} (ver CLAUDE.md)')
+        else:
+            for campo in ("cor", "destaque", "borda"):
+                if campo in tema and not COR.match(str(tema[campo])):
+                    erros.append(f"{campo} do tema inválida: {tema[campo]} (use #rrggbb)")
+            if "fonte" in tema and not FONTE.match(str(tema["fonte"])):
+                erros.append(f"fonte do tema inválida: {tema['fonte']} (nome de família do Google Fonts)")
+            if "enfeite" in tema and tema["enfeite"] not in ENFEITES:
+                erros.append(f"enfeite do tema inválido: {tema['enfeite']} (use {', '.join(ENFEITES)})")
+
     return puzzle, erros, avisos
 
 
@@ -177,6 +194,7 @@ def main():
     arquivos = sorted(p for p in PASTA.glob("*.json") if p.name != INDICE.name)
     problemas = 0
     niveis_por_data = {}
+    temas = {}  # data -> nome do tema (o app marca no calendário)
     ids = {}
 
     for caminho in arquivos:
@@ -200,18 +218,24 @@ def main():
             problemas += 1
         else:
             niveis_por_data.setdefault(puzzle["data"], []).append(puzzle["nivel"])
+            if isinstance(puzzle.get("tema"), dict):
+                temas.setdefault(puzzle["data"], puzzle["tema"]["nome"])
 
     if problemas:
         print(f"\n{problemas} puzzle(s) com problema. index.json não foi atualizado.")
         return 1
 
-    # {"datas": {"AAAA-MM-DD": ["facil", "media", "dificil"]}}, datas e níveis em ordem
+    # {"datas": {"AAAA-MM-DD": ["facil", "media", "dificil"]}}, datas e níveis em ordem,
+    # mais {"temas": {"AAAA-MM-DD": "nome"}} só se algum dia tiver tema
     indice = {
         data: sorted(niveis, key=NIVEIS.index)
         for data, niveis in sorted(niveis_por_data.items())
     }
     total = sum(len(n) for n in indice.values())
-    conteudo = json.dumps({"datas": indice}, ensure_ascii=False, indent=2) + "\n"
+    saida = {"datas": indice}
+    if temas:
+        saida["temas"] = dict(sorted(temas.items()))
+    conteudo = json.dumps(saida, ensure_ascii=False, indent=2) + "\n"
     INDICE.write_text(conteudo, encoding="utf-8", newline="\n")
     print(f"\n{total} puzzle(s) válido(s) em {len(indice)} dia(s). puzzles/index.json atualizado.")
     return 0
