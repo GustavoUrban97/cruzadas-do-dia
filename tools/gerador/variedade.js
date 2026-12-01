@@ -86,8 +86,10 @@ export function defeito(dicas, nivel = null) {
     // gênero e número com 4+ letras: EDITOR/EDITORA/EDITORES, AMARGO/AMARGAS, LISA/LISOS
     if (curta.length >= 4 && raiz(a).length >= 3 && raiz(a) === raiz(b)) return `${a}/${b}`;
     // verbo e particípio ou derivado curto: ASSA/ASSADO, ACEITO/ACEITAR, DOSE/DOSES (lote de 01–07/12)
-    if (curta.length >= 4 && sufixo !== null && sufixo.length <= 3) return `${a}/${b}`;
-    if (curta.length >= 5 && longa.length - curta.length <= 2 && longa.startsWith(curta.slice(0, -1))) return `${a}/${b}`;
+    // (só terminações de verbo: um prefixo qualquer barrava PEDAL/PEDACO e travava a fácil)
+    if (curta.length >= 4 && ['DO', 'DA', 'DOS', 'DAS', 'R', 'RA', 'RAM', 'NDO', 'VA', 'VAM'].includes(sufixo)) return `${a}/${b}`;
+    const tema = curta.slice(0, -1);
+    if (curta.length >= 4 && 'AEO'.includes(fim) && ['AR', 'ER', 'IR', 'ADO', 'IDO'].some(t => longa === tema + t)) return `${a}/${b}`;
     // feminino curto: CRU/CRUA (OCO/OCA fica de fora: barraria ALA/ALO, que são palavras diferentes)
     if (sufixo === 'A' && !'AEIO'.includes(fim)) return `${a}/${b}`;
   }
@@ -119,9 +121,9 @@ function evitarPara(arquivo, data) {
   const duro = new Set(), mole = new Set();
   const variar = (w, alvo) => { alvo.add(w); alvo.add(w + 'S'); if (w.endsWith('S')) alvo.add(w.slice(0, -1)); };
   for (const [w, ultima] of publicadas.longas) {
-    // COREANO ontem → nem COREANA hoje. Na fácil, as de 22–30 dias só vão para o fim da fila:
+    // COREANO ontem → nem COREANA hoje. Na fácil e na média, as de 22–30 dias só vão para o fim da fila:
     // o vocabulário comum se esgota em um mês de cruzadas (lote de dezembro)
-    if (w.length >= MIN_LONGA) formas(w).forEach(f => (arquivo.endsWith("facil") && distancia(ultima, data) > 21 ? mole : duro).add(f));
+    if (w.length >= MIN_LONGA) formas(w).forEach(f => (!arquivo.endsWith("dificil") && distancia(ultima, data) > 21 ? mole : duro).add(f));
     else variar(w, distancia(ultima, data) <= RECENTE ? duro : mole);
   }
   for (const [w, n] of publicadas.usos) if (w.length >= 3 && w.length <= 4 && n >= GASTA) duro.add(w);
