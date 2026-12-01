@@ -6,7 +6,7 @@
 //  - palavras de 7+ letras (e o plural/singular delas) não se repetem no mês,
 //    as de 5–6 letras não se repetem em 14 dias (de 15 a 30 dias, vão para o fim
 //    da fila) e as de 5+ não se repetem dentro do lote (nem entre níveis do dia);
-//  - curtas de 3–4 letras já usadas noutro nível do mesmo dia vão para o fim da fila;
+//  - curtas de 3–4 letras já usadas noutro nível do mesmo dia (ou na véspera) vão para o fim da fila;
 //  - curtas usadas 7+ vezes nos dias vizinhos (±7) vão para o meio da fila;
 //  - curtas gastas (15+ vezes no último mês publicado) ficam de fora;
 //  - AMO e AMA ficam de fora (apareciam em quase todo jogo);
@@ -139,7 +139,8 @@ function ordenar(lista, data, arquivo) {
       if (f.data < publicadas.inicio) mes.set(w, (mes.get(w) || 0) + 1);
       if (distancia(f.data, data) > VIZINHOS) continue;
       vizinhas.set(w, (vizinhas.get(w) || 0) + 1);
-      if (f.data === data) mesmoDia.add(w);
+      // do mesmo dia ou da véspera vão para o fim da fila (lote de 08/12: a véspera repetia 6–9 curtas)
+      if (f.data === data || f.data === somar(data, -1)) mesmoDia.add(w);
     }
   }
   const tardia = w => mesmoDia.has(w) || (mes.get(w) || 0) >= 15;
