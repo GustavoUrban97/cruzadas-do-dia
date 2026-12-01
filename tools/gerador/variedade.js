@@ -91,7 +91,7 @@ export function defeito(dicas, nivel = null) {
     const tema = curta.slice(0, -1);
     if (curta.length >= 4 && 'AEO'.includes(fim) && ['AR', 'ER', 'IR', 'ADO', 'IDO'].some(t => longa === tema + t)) return `${a}/${b}`;
     // feminino curto: CRU/CRUA (OCO/OCA fica de fora: barraria ALA/ALO, que são palavras diferentes)
-    if (sufixo === 'A' && !'AEIO'.includes(fim)) return `${a}/${b}`;
+    if (curta.length === 3 && sufixo === 'A' && !'AEIO'.includes(fim)) return `${a}/${b}`;
   }
   return null;
 }
@@ -121,10 +121,10 @@ function evitarPara(arquivo, data) {
   const duro = new Set(), mole = new Set();
   const variar = (w, alvo) => { alvo.add(w); alvo.add(w + 'S'); if (w.endsWith('S')) alvo.add(w.slice(0, -1)); };
   for (const [w, ultima] of publicadas.longas) {
-    // COREANO ontem → nem COREANA hoje. Na fácil e na média, as de 22–30 dias só vão para o fim da fila:
+    // COREANO ontem → nem COREANA hoje. As de 22–30 dias só vão para o fim da fila:
     // o vocabulário comum se esgota em um mês de cruzadas (lote de dezembro)
-    if (w.length >= MIN_LONGA) formas(w).forEach(f => (!arquivo.endsWith("dificil") && distancia(ultima, data) > 21 ? mole : duro).add(f));
-    else variar(w, distancia(ultima, data) <= RECENTE ? duro : mole);
+    if (w.length >= MIN_LONGA) formas(w).forEach(f => (distancia(ultima, data) > 21 ? mole : duro).add(f));
+    else variar(w, distancia(ultima, data) <= 10 ? duro : mole); // 10 dias desde dezembro (14 travava a grade)
   }
   for (const [w, n] of publicadas.usos) if (w.length >= 3 && w.length <= 4 && n >= GASTA) duro.add(w);
   for (const [a, p] of estado.puzzles) if (a !== arquivo) p.dicas.forEach(d => d.resposta.length >= 5 && formas(d.resposta).forEach(f => duro.add(f)));
