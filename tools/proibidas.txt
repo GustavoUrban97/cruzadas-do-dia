@@ -108,7 +108,7 @@ MOGO GOMES SIRE HORS CLINE ENEL TORINO GRAVIDO ENDO DOLCE HIMEN SATI
 ECRA  # lusitanismo (ecrã): saiu demais
 # revisão do lote 01–07/12
 ANIA PALO AINO MILI DICO PRUM FAX
-CENTO  # numeral
+CENTO ZERO  # numerais
 URU  # saiu em quatro dias seguidos (01–04/12)
 ARA  # saiu em quase todo dia de 01–07/12
 CAS ATER  # saíram dias seguidos (03–08/12)
