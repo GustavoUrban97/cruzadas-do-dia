@@ -90,6 +90,8 @@ export function defeito(dicas, nivel = null) {
     if (curta.length >= 4 && ['DO', 'DA', 'DOS', 'DAS', 'R', 'RA', 'RAM', 'NDO', 'VA', 'VAM'].includes(sufixo)) return `${a}/${b}`;
     const tema = curta.slice(0, -1);
     if (curta.length >= 4 && 'AEO'.includes(fim) && ['AR', 'ER', 'IR', 'ADO', 'IDO'].some(t => longa === tema + t)) return `${a}/${b}`;
+    // uma dentro da outra pelo fim: LORDE/MILORDE, FAZER/DESFAZER
+    if (curta.length >= 5 && longa.endsWith(curta)) return `${a}/${b}`;
     // feminino curto: CRU/CRUA (OCO/OCA fica de fora: barraria ALA/ALO, que são palavras diferentes)
     if (curta.length === 3 && sufixo === 'A' && !'AEIO'.includes(fim)) return `${a}/${b}`;
   }
