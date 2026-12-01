@@ -30,5 +30,89 @@
       "SURFISTA", "PRATEADO", "PRANCHA", "TELA", "SESSAO", "FILA", "CENA", "CREDITOS", "ATOR",
       "ATRIZ", "DIRETOR", "ROTEIRO", "FILME", "FASE", "REVISTA", "SEQUENCIA", "MULHER", "HOMEM"
     ]
+  },
+  "12-24": {
+    "nome": "Véspera de Natal",
+    "cor": "#f2e2a8",
+    "destaque": "#13233f",
+    "borda": "#c9a227",
+    "fonte": "Mountains of Christmas",
+    "enfeite": "estrela",
+    "titulo": { "facil": "Véspera de Natal", "media": "Noite Feliz", "dificil": "Ceia de mestre" },
+    "minimo": { "facil": 8, "media": 8, "dificil": 8 },
+    "maximo": { "facil": 40, "media": 40, "dificil": 40 },
+    "palavras": [
+      "CEIA", "PERU", "RABANADA", "PANETONE", "FAROFA", "PERNIL", "BACALHAU", "UVAS", "PASSAS",
+      "NOZES", "CASTANHA", "AVELA", "VINHO", "EMBRULHO", "LACO", "FITA", "PAPAI", "NOEL", "TRENO",
+      "RENAS", "RENA", "DUENDE", "ELFO", "MEIA", "CHAMINE", "SACO", "SINO", "SINOS", "VELA", "VELAS",
+      "ARVORE", "PINHEIRO", "ENFEITE", "ENFEITES", "BOLA", "BOLAS", "PISCA", "LUZES", "NEVE", "FLOCO",
+      "GORRO", "BARBA", "CARTA", "PEDIDO", "AMIGO", "SECRETO", "MESA", "BRINDE", "NOITE", "VIGILIA",
+      "GALO", "CANTO", "CORAL", "HINO", "DOCE", "DOCES", "CANELA", "GENGIBRE", "BISCOITO", "PUDIM",
+      "MANJAR", "CEREJA", "AMEIXA", "FIGO", "TAMARA", "COCADA", "GUIRLANDA", "VISCO", "AZEVINHO",
+      "ANJO", "ANJOS", "ESPERA", "SURPRESA", "FESTA", "ALEGRIA", "ABRACO"
+    ]
+  },
+  "12-25": {
+    "nome": "Natal",
+    "cor": "#f2e2a8",
+    "destaque": "#13233f",
+    "borda": "#c9a227",
+    "fonte": "Mountains of Christmas",
+    "enfeite": "estrela",
+    "titulo": { "facil": "Feliz Natal", "media": "Dia de Natal", "dificil": "Natal de mestre" },
+    "minimo": { "facil": 8, "media": 8, "dificil": 8 },
+    "maximo": { "facil": 40, "media": 40, "dificil": 40 },
+    "palavras": [
+      "PRESEPIO", "MENINO", "JESUS", "MARIA", "JOSE", "BELEM", "ESTABULO", "PALHA", "BURRO", "BOI",
+      "OVELHA", "OVELHAS", "PASTOR", "PASTORES", "MAGOS", "REIS", "OURO", "INCENSO", "MIRRA", "CAMELO",
+      "ESTRELA", "GUIA", "GLORIA", "NASCER", "BEBE", "BERCO", "LUZ", "ESPERANCA", "PAZ", "CARIDADE",
+      "PERDAO", "FE", "BENCAO", "ORACAO", "PRECE", "IGREJA", "MISSA", "PRESENTE", "BRINQUEDO", "BONECA",
+      "CARRINHO", "BICICLETA", "PATINS", "PIAO", "URSO", "PELUCIA", "FAMILIA", "AVOS", "NETOS", "PRIMOS",
+      "TIOS", "ALMOCO", "SOBRAS", "ARROZ", "SALPICAO", "TORTA", "PAVE", "SOBREMESA", "AMOR", "UNIAO",
+      "FRATERNO", "PRESENCA", "GRATIDAO", "MILAGRE", "PROFECIA", "PROMESSA", "SALVADOR", "DOAR",
+      "CESTA", "CARTAO", "MENSAGEM"
+    ]
+  },
+  "12-31": {
+    "nome": "Réveillon",
+    "cor": "#e4e7ee",
+    "destaque": "#0e0e14",
+    "borda": "#c8a74a",
+    "fonte": "Cinzel Decorative",
+    "enfeite": "estrela",
+    "titulo": { "facil": "Réveillon", "media": "Virada do Ano", "dificil": "Última de mestre" },
+    "minimo": { "facil": 8, "media": 8, "dificil": 8 },
+    "maximo": { "facil": 40, "media": 40, "dificil": 40 },
+    "palavras": [
+      "FOGOS", "FOGUETE", "ROJAO", "CHAMPANHE", "ESPUMANTE", "BRINDE", "TACA", "TACAS", "ROLHA",
+      "CONTAGEM", "BRANCO", "ROUPA", "PRAIA", "ONDAS", "ONDA", "PULAR", "IEMANJA", "FLORES", "OFERENDA",
+      "LENTILHA", "UVAS", "SEMENTE", "DESEJOS", "SIMPATIA", "FESTA", "BAILE", "DANCA", "ABRACO", "BEIJO",
+      "VIRADA", "FIM", "ADEUS", "BALANCO", "CEU", "ESTRELAS", "LUA", "NOITE", "CONFETE", "APITO",
+      "CORNETA", "BALAO", "BRILHO", "DOURADO", "PRATA", "LUXO", "VESTIDO", "TRAJE", "AREIA", "MAR",
+      "VELA", "VELAS", "BARCO", "ESPELHO", "SORTE", "AMARELO", "CORES", "MUSICA", "BANDA", "PALCO",
+      "MULTIDAO", "EUFORIA", "ALEGRIA", "RELOGIO", "PONTEIRO", "HORA", "BADALADA", "SINO"
+    ]
+  },
+  "01-01": {
+    "nome": "Ano Novo",
+    "cor": "#e4e7ee",
+    "destaque": "#0e0e14",
+    "borda": "#c8a74a",
+    "fonte": "Cinzel Decorative",
+    "enfeite": "estrela",
+    "titulo": { "facil": "Feliz Ano Novo", "media": "Primeira do Ano", "dificil": "Ano Novo de mestre" },
+    "minimo": { "facil": 8, "media": 8, "dificil": 8 },
+    "maximo": { "facil": 40, "media": 40, "dificil": 40 },
+    "palavras": [
+      "METAS", "META", "PROMESSA", "PLANOS", "PLANO", "AGENDA", "JANEIRO", "INICIO", "COMECO",
+      "RECOMECO", "PAGINA", "CAPITULO", "HISTORIA", "SONHO", "SONHOS", "FUTURO", "AMULETO", "ESPERANCA",
+      "SAUDE", "DINHEIRO", "VIDA", "CICLO", "NOVO", "NOVIDADE", "DIETA", "ACADEMIA", "CURSO", "VIAGEM",
+      "FERIAS", "VERAO", "SOL", "PISCINA", "PREGUICA", "DESCANSO", "FERIADO", "DESEJO", "CONQUISTA",
+      "VITORIA", "CORAGEM", "MUDANCA", "HABITO", "RESOLUCAO", "TEMPO", "HORA", "MINUTO", "FOLHINHA",
+      "ALMANAQUE", "HOROSCOPO", "SIGNO", "ZODIACO", "PREVISAO", "ASTROS", "FOLHA", "LISTA", "CADERNO",
+      "DIARIO", "ESCOLHA", "RUMO", "CAMINHO", "PORTA", "CHAVE", "ABERTO", "MANHA", "AURORA", "PLANTIO",
+      "COLHEITA"
+    ]
   }
+
 }
