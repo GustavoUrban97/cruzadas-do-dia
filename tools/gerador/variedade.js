@@ -85,6 +85,11 @@ export function defeito(dicas, nivel = null) {
     if (curta.length >= 4 && a.length === b.length && a.slice(0, -1) === b.slice(0, -1) && fins.has('O') && fins.has('A')) return `${a}/${b}`;
     // gênero e número com 4+ letras: EDITOR/EDITORA/EDITORES, AMARGO/AMARGAS, LISA/LISOS
     if (curta.length >= 4 && raiz(a).length >= 3 && raiz(a) === raiz(b)) return `${a}/${b}`;
+    // verbo e particípio ou derivado curto: ASSA/ASSADO, ACEITO/ACEITAR, DOSE/DOSES (lote de 01–07/12)
+    if (curta.length >= 4 && sufixo !== null && sufixo.length <= 3) return `${a}/${b}`;
+    if (curta.length >= 5 && longa.length - curta.length <= 2 && longa.startsWith(curta.slice(0, -1))) return `${a}/${b}`;
+    // feminino curto: CRU/CRUA (OCO/OCA fica de fora: barraria ALA/ALO, que são palavras diferentes)
+    if (sufixo === 'A' && !'AEIO'.includes(fim)) return `${a}/${b}`;
   }
   return null;
 }
