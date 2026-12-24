@@ -854,7 +854,8 @@ body.dia-tema .data::after {
   justify-content: center;
   gap: 0.7rem;
   padding: 5px 12px 6px;
-  background: linear-gradient(90deg, #150d26, var(--tema-destaque) 25%, #4b3480 50%, var(--tema-destaque) 75%, #150d26);
+  /* derivado das cores do tema: cada dia especial tem a sua faixa */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tema-destaque) 50%, black), var(--tema-destaque) 25%, color-mix(in srgb, var(--tema-destaque) 62%, var(--tema-borda)) 50%, var(--tema-destaque) 75%, color-mix(in srgb, var(--tema-destaque) 50%, black));
   border-top: 2px solid var(--tema-borda);
   border-bottom: 2px solid var(--tema-borda);
   color: var(--tema-claro);
@@ -873,10 +874,10 @@ body.dia-tema .data::after {
   flex: none;
   width: 1.25em;
   height: 1.25em;
-  background: #c9b6f5;
+  background: color-mix(in srgb, var(--tema-borda) 45%, white);
   -webkit-mask: var(--tema-icone) center / contain no-repeat;
   mask: var(--tema-icone) center / contain no-repeat;
-  filter: drop-shadow(0 0 4px rgba(200, 180, 255, 0.8));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tema-borda) 60%, transparent));
 }
 .capa-tema i:last-child { transform: scaleX(-1); }
 
