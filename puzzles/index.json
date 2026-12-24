@@ -179,9 +179,14 @@
       "facil",
       "media",
       "dificil"
+    ],
+    "2026-12-24": [
+      "facil",
+      "media"
     ]
   },
   "temas": {
-    "2026-12-17": "Vingadores: Doutor Destino"
+    "2026-12-17": "Vingadores: Doutor Destino",
+    "2026-12-24": "Véspera de Natal"
   }
 }
